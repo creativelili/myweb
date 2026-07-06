@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>温馨提示</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    background-color: #fffafc;
+    font-family: "微软雅黑", sans-serif;
+    position: relative;
+    touch-action: manipulation; /* 防止iOS点击延迟 */
+  }
+
+  /* 开始按钮样式 */
+  #start-btn {
+    background: linear-gradient(135deg, #ffc0cb, #ffb6c1);
+    color: #333;
+    font-size: 22px;
+    padding: 15px 50px;
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    cursor: pointer;
+    transition: all 0.3s;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  #start-btn:hover {
+    transform: translate(-50%, -50%) scale(1.08);
+    background: linear-gradient(135deg, #ffb6c1, #ffa8c1);
+  }
+
+  /* 每条提示样式 */
+  .tip {
+    position: absolute;
+    width: 220px;
+    border-radius: 14px;
+    font-size: 18px;
+    color: #333;
+    background-color: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(0,0,0,0.05);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    padding: 14px 18px 20px 18px;
+    animation: fadeIn 1s ease forwards;
+    opacity: 0;
+    transform: scale(0.9);
+    backdrop-filter: blur(3px);
+  }
+
+  /* 顶部提示小字 */
+  .tip::before {
+    content: "提示";
+    display: block;
+    font-size: 14px;
+    color: #ff6699;
+    font-weight: bold;
+    letter-spacing: 2px;
+  }
+
+  /* 小细线 */
+  .tip::after {
+    content: "";
+    display: block;
+    height: 2px;
+    background: linear-gradient(to right, #ffb6c1, transparent);
+    margin: 6px 0 10px 0;
+    border-radius: 2px;
+  }
+
+  @keyframes fadeIn {
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- 背景音乐 -->
+<audio id="bgm" loop playsinline webkit-playsinline>
+  <source src="music/bgm.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 点击按钮 -->
+<button id="start-btn">点击开始</button>
+
+<script>
+const tips = [
+  "关关难过关关过，前路漫漫亦灿烂", "祝你万事如意", "每天都要元气满满", "记得吃午饭",
+  "小羊卷天天开心，好运常来", "好好爱自己", "如果事与愿违，请相信一切皆有安排", "你胜过千万个泛泛之交",
+  "愿岁并谢，与长友兮", "平荒尽处是春山", "早点休息", "愿所有烦恼都消失", "别熬夜",
+  "把烦心事丢掉，腾出地方装鲜花", "外界的声音太乱了，听自己的心就好了",
+  "你要努力、你想要的，要你自己给自己", "笑一个呀~", "多看看天空吧~", "少玩手机", "早点睡觉~",
+  "小羊卷工作顺利！", "学习进步~", "小羊卷永远被温柔以待~"
+];
+
+const bgColors = [
+  "#fff0f5", "#f0fff0", "#f5f5dc", "#fffaf0", "#e6f7ff", "#f9f0ff",
+  "#fff5f7", "#f0f8ff", "#fef6e4"
+];
+
+let count = 0;
+const totalTips = 200;
+
+function createTip() {
+  if (count >= totalTips) return;
+
+  const div = document.createElement("div");
+  div.className = "tip";
+  div.textContent = tips[Math.floor(Math.random() * tips.length)];
+
+  // 随机背景色 + 位置
+  div.style.backgroundColor = bgColors[Math.floor(Math.random() * bgColors.length)];
+  const margin = 10;
+  const w = 230, h = 90;
+  div.style.left = Math.random() * (window.innerWidth - w - margin) + margin + "px";
+  div.style.top = Math.random() * (window.innerHeight - h - margin) + margin + "px";
+
+  document.body.appendChild(div);
+
+  count++;
+  // 稍慢生成，防止闪烁
+  setTimeout(createTip, 180);
+}
+function showFinalMessage() { const final = document.createElement("div"); final.className = "final"; final.textContent = "我希望你开心这句话，并不珍贵，但送给小羊卷你！！️"; document.body.appendChild(final); }
+// 点击按钮后播放音乐 + 弹窗
+document.getElementById("start-btn").addEventListener("click", () => {
+  const btn = document.getElementById("start-btn");
+  btn.remove();
+
+  const music = document.getElementById("bgm");
+  music.play().catch(() => {
+    alert("请再点一下允许播放音乐哦🎵");
+  });
+
+  createTip();
+});
+</script>
+</body>
+</html>
